@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Демонстрационный сайт исторической усадьбы Прасковьи Зуевой в Самаре.">
+<meta name="theme-color" content="#f7f1e7">
+<title>Усадьба Прасковьи Зуевой · Самара</title>
+<link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap mast"><a class="brand" href="#" aria-label="Усадьба Прасковьи Зуевой, на главную"><img src="assets/monogram.svg" alt="" width="42" height="42"><span>Усадьба<br>Прасковьи Зуевой</span></a><nav aria-label="Основное меню"><a href="#rooms">Залы</a><a href="#events">Форматы</a><a href="#contacts">Контакты</a></nav><a class="button subtle top-book" href="#request">Запросить дату</a></header>
+<main id="main">
+<section class="hero wrap" aria-labelledby="heading">
+ <div class="hero-copy"><p class="eyebrow">Самара · Садовая, 62</p><h1 id="heading">Праздник в исторической усадьбе</h1><p class="intro">Два зала в доме XIX века. Для семейного ужина, дня рождения или вечера с друзьями.</p><div class="hero-actions"><a class="button" href="#rooms">Посмотреть залы</a><a class="text-link" href="#request">Запросить дату</a></div></div>
+ <figure class="hero-photo"><img src="assets/hero.webp" alt="Сервированный стол в усадьбе Прасковьи Зуевой" fetchpriority="high" width="1138" height="640"><figcaption>Самара · Усадьба на Садовой</figcaption></figure>
+</section>
+<div class="wrap info-strip"><div><strong>2 зала</strong><span>105 м² общей площади</span></div><div><strong>До 40 гостей</strong><span>В зависимости от формата</span></div><div><strong>Своя еда или кейтеринг</strong><span>Условия можно уточнить у площадки</span></div></div>
+<section class="wrap section" id="rooms">
+ <div class="section-title"><p class="eyebrow">Пространство</p><h2>Залы усадьбы</h2><p>На фото два варианта использования пространства. Пожелание по рассадке или оснащению сохранится в запросе.</p></div>
+ <div class="room-grid">
+  <article class="room"><button class="photo-button" type="button" data-gallery="room-one" aria-label="Увеличить фото пространства с проектором"><img src="assets/room-one.webp" width="760" height="510" loading="lazy" alt="Пространство с проектором и свободной площадью"><span aria-hidden="true">+</span></button><div class="room-body"><div><h3>Вечер с проектором</h3><p>Для квиза, презентации или просмотра фильма.</p></div><button type="button" class="text-link" data-room="Пространство с проектором">Указать в запросе</button></div></article>
+  <article class="room"><button class="photo-button" type="button" data-gallery="room-two" aria-label="Увеличить фото банкетной рассадки"><img src="assets/room-two.webp" width="760" height="510" loading="lazy" alt="Сервированный стол и банкетная рассадка"><span aria-hidden="true">+</span></button><div class="room-body"><div><h3>Ужин за общим столом</h3><p>Для семейного вечера или дня рождения.</p></div><button type="button" class="text-link" data-room="Рассадка за общим столом">Указать в запросе</button></div></article>
+ </div>
+ <p class="room-note">Рассадку и возможность аренды залов по отдельности уточняет администратор. <a href="https://yandex.com/maps/org/usadba_praskovyi_zuyevoy/27036447622/gallery/">Больше фотографий на Яндекс Картах</a>.</p>
+</section>
+<section class="events section" id="events"><div class="wrap">
+ <div class="section-title"><p class="eyebrow">Ваш повод</p><h2>Какой вечер вы планируете?</h2><p>Выберите формат, и он уже будет указан в форме.</p></div>
+ <div class="event-grid"><button class="event" type="button" data-event="birthday"><span>Семейный праздник</span><strong>День рождения</strong><small>Ужин, торт и время вместе</small></button><button class="event" type="button" data-event="quiz"><span>Вечер с друзьями</span><strong>Квиз</strong><small>Команды, экран и вопросы</small></button><button class="event" type="button" data-event="photo"><span>Творческая встреча</span><strong>Фотосессия</strong><small>Интерьер и естественный свет</small></button></div>
+</div></section>
+<section class="wrap section request" id="request">
+ <div class="section-title"><p class="eyebrow">Аренда</p><h2>Запросить условия</h2><p>Три поля, чтобы подготовить запрос на выбранную дату.</p></div>
+ <form id="request-form">
+  <div class="fields">
+    <label>Формат<select id="format" name="format" required><option value="">Выберите формат</option><option value="birthday">День рождения</option><option value="quiz">Квиз</option><option value="photo">Фотосессия</option><option value="wedding">Свадьба</option><option value="team">Деловая встреча</option><option value="other">Другой формат</option></select></label>
+    <label>Дата<input id="date" name="date" type="date" required></label>
+    <label>Гости<input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="40" step="1" placeholder="Например, 18" required></label>
+    <button class="button" type="submit" id="prepare" disabled>Подготовить запрос</button>
+  </div>
+  <p id="picked-room" class="room-picked" hidden><span id="room-name"></span> <button class="remove" type="button" id="clear-room">Убрать пожелание</button></p>
+  <noscript><p>Чтобы подготовить черновик, включите JavaScript.</p></noscript><p class="notice">Демо: запрос не отправляется, доступность даты не проверяется.</p>
+ </form>
+ <section class="summary" id="summary" hidden aria-labelledby="summary-heading"><h3 id="summary-heading" tabindex="-1">Черновик готов</h3><label for="draft">Текст запроса можно изменить</label><textarea id="draft" rows="5"></textarea><div class="draft-actions"><button type="button" class="button" id="copy">Скопировать</button><button type="button" class="button subtle" id="download">Скачать .txt</button><button type="button" class="text-link" id="edit">Изменить параметры</button></div><p class="notice" id="feedback" aria-live="polite"></p></section>
+</section>
+</main>
+<footer id="contacts"><div class="wrap footer"><div><p class="eyebrow">Самара</p><h2>Садовая, 62</h2><a href="https://yandex.com/maps/org/usadba_praskovyi_zuyevoy/27036447622/">Открыть на Яндекс Картах</a></div><div><p>Официальная информация об аренде</p><a href="https://usadba1912.clients.site/">Страница усадьбы</a><p class="footer-note">Неофициальная демонстрация дизайна. Не сайт для бронирования.</p></div></div></footer>
+<dialog id="gallery" aria-label="Просмотр фотографии"><button class="button close-gallery" type="button" id="close-gallery">Закрыть</button><img id="gallery-img" alt=""></dialog>
+</body></html>
